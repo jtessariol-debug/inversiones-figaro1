@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversiones Fígaro | Real Estate de Lujo</title>
+    <meta name="description" content="Inversiones Fígaro - 24 años construyendo sueños, confianza y calidad en Santo Domingo Este.">
+
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c5a028',
+                            600: '#b08d1e',
+                        },
+                        dark: {
+                            900: '#1a1a1a',
+                            800: '#2d2d2d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hover effects */
+        .hover-zoom img {
+            transition: transform 0.7s ease;
+        }
+        .hover-zoom:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b08d1e; 
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <img src="https://i.postimg.cc/RVvzcBc8/logo.jpg" alt="Inversiones Fígaro" class="h-12 w-auto object-contain mix-blend-multiply rounded-sm bg-white p-1">
+                <span id="brand-name" class="font-serif font-bold text-xl text-white transition-colors duration-300 group-hover:text-gold-400">Inversiones Fígaro</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#inicio" class="nav-link text-white text-sm font-bold uppercase tracking-widest hover:text-gold-400 transition-colors">Inicio</a>
+                <a href="#proyectos" class="nav-link text-white text-sm font-bold uppercase tracking-widest hover:text-gold-400 transition-colors">Proyectos</a>
+                <a href="#amenidades" class="nav-link text-white text-sm font-bold uppercase tracking-widest hover:text-gold-400 transition-colors">Amenidades</a>
+                <a href="#nosotros" class="nav-link text-white text-sm font-bold uppercase tracking-widest hover:text-gold-400 transition-colors">Nosotros</a>
+                <a href="#contacto" class="nav-link text-white text-sm font-bold uppercase tracking-widest hover:text-gold-400 transition-colors">Contacto</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:flex items-center">
+                <a href="https://wa.me/18296509546" target="_blank" class="flex items-center gap-2 bg-gold-400 text-white px-6 py-2 rounded-full hover:bg-gold-500 transition-all shadow-lg hover:shadow-gold-400/50 transform hover:-translate-y-1">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span class="font-semibold">829-650-9546</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 flex-col animate-fade-in-up">
+            <a href="#inicio" class="block px-6 py-3 text-dark-900 font-bold border-b border-gray-100">Inicio</a>
+            <a href="#proyectos" class="block px-6 py-3 text-dark-900 font-bold border-b border-gray-100">Proyectos</a>
+            <a href="#amenidades" class="block px-6 py-3 text-dark-900 font-bold border-b border-gray-100">Amenidades</a>
+            <a href="#nosotros" class="block px-6 py-3 text-dark-900 font-bold border-b border-gray-100">Nosotros</a>
+            <a href="#contacto" class="block px-6 py-3 text-dark-900 font-bold">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop" alt="Luxury Real Estate" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/80"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-6 text-center text-white">
+            <h2 class="text-gold-400 font-medium tracking-[0.3em] mb-6 uppercase fade-in-up">
+                Somos tu mejor opción
+            </h2>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-8 leading-tight fade-in-up delay-100">
+                24 Años Construyendo<br>
+                <span class="italic text-gold-400">Sueños, Confianza y Calidad</span>
+            </h1>
+            <p class="text-gray-200 text-xl max-w-2xl mx-auto mb-10 font-light fade-in-up delay-200">
+                Especialistas en ventas de apartamentos y casas exclusivas en Santo Domingo Este.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in-up delay-300">
+                <a href="#proyectos" class="px-8 py-3 bg-gold-400 hover:bg-gold-500 text-white font-bold uppercase tracking-wider rounded transition-all shadow-lg hover:shadow-gold-400/30 transform hover:-translate-y-1">
+                    Ver Proyectos
+                </a>
+                <a href="#contacto" class="px-8 py-3 border-2 border-white text-white font-bold uppercase tracking-wider rounded hover:bg-white hover:text-dark-900 transition-all">
+                    Contáctanos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="proyectos" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold-400 font-bold tracking-widest uppercase text-sm">Portafolio Exclusivo</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark-900 mt-2">Nuestros Proyectos</h2>
+                <div class="w-24 h-1 bg-gold-400 mx-auto mt-6"></div>
+            </div>
+
+            <div class="space-y-24">
+                <!-- Project 1: Figaro Tower -->
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    <div class="w-full lg:w-1/2 hover-zoom overflow-hidden rounded-lg shadow-2xl relative group">
+                        <img src="https://i.postimg.cc/YSKRWpFC/figaro-tower.jpg" alt="Fígaro Tower" class="w-full h-[500px] object-cover">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-8">
+                            <h3 class="text-white font-serif text-2xl">Exclusividad en las alturas</h3>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="flex items-center gap-2 text-gold-400 mb-4">
+                            <i data-lucide="building-2"></i>
+                            <span class="font-bold tracking-wider uppercase">Prado Oriental</span>
+                        </div>
+                        <h3 class="font-serif text-4xl font-bold text-dark-900 mb-6">Fígaro Tower</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                            La primera torre de 12 niveles en Prado Oriental, diseñada para quienes buscan exclusividad y calidad de vida. Vive en lo más alto del estilo y la comodidad.
+                        </p>
+                        <ul class="grid grid-cols-2 gap-4 mb-8">
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> 12 Niveles</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Bar y Piscina</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Cocinas Premium</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Ascensor Moderno</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Seguridad 24/7</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Lobby Climatizado</li>
+                        </ul>
+                        <a href="https://wa.me/18296509546?text=Hola, me interesa información sobre Fígaro Tower" target="_blank" class="inline-flex items-center gap-2 bg-dark-900 text-white px-8 py-3 rounded hover:bg-gold-400 transition-colors font-bold uppercase text-sm">
+                            Aparta tu apartamento hoy <i data-lucide="arrow-right" class="w-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Torre K4 -->
+                <div class="flex flex-col lg:flex-row-reverse gap-12 items-center">
+                    <div class="w-full lg:w-1/2 hover-zoom overflow-hidden rounded-lg shadow-2xl relative">
+                        <img src="https://i.postimg.cc/yY2XMVvj/33.jpg" alt="Torre K4" class="w-full h-[500px] object-cover">
+                        <div class="absolute top-6 right-6 bg-gold-400 text-white py-2 px-6 shadow-lg rounded">
+                            <span class="font-serif font-bold text-lg">Desde US$168,000</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="flex items-center gap-2 text-gold-400 mb-4">
+                            <i data-lucide="waves"></i>
+                            <span class="font-bold tracking-wider uppercase">Vista al Mar</span>
+                        </div>
+                        <h3 class="font-serif text-4xl font-bold text-dark-900 mb-6">Torre K4</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                            Vive con vista al mar en una de las zonas más exclusivas de Santo Domingo Este. Ubicada en Avenida Hípica, Prado Oriental, a solo 8 minutos del aeropuerto.
+                        </p>
+                        <div class="bg-gray-50 p-6 rounded-lg mb-8 border-l-4 border-gold-400">
+                            <h4 class="font-bold text-dark-900 mb-2">Detalles Clave:</h4>
+                            <p class="text-gray-600">136.1 m² • 3er, 4to y 5to nivel • Entrega: Enero 2026</p>
+                        </div>
+                        <ul class="grid grid-cols-2 gap-4 mb-8">
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Lobby Climatizado</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Planta Full</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Ascensor Tech</li>
+                            <li class="flex items-center gap-2 text-gray-700"><i data-lucide="check-circle" class="text-gold-400 w-5"></i> Ubicación Premium</li>
+                        </ul>
+                        <a href="https://wa.me/18296509546?text=Hola, me interesa información sobre Torre K4" target="_blank" class="inline-flex items-center gap-2 bg-dark-900 text-white px-8 py-3 rounded hover:bg-gold-400 transition-colors font-bold uppercase text-sm">
+                            Solicitar Información <i data-lucide="arrow-right" class="w-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenidades" class="py-24 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold-400 font-bold tracking-widest uppercase text-sm">Lifestyle</span>
+                <h2 class="font-serif text-4xl font-bold text-dark-900 mt-2">Amenidades de Primera</h2>
+            </div>
+
+            <!-- Icons Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-16">
+                <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-gold-400 transition-colors">
+                        <i data-lucide="waves" class="text-gold-400 group-hover:text-white transition-colors w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-dark-900">Piscina</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-gold-400 transition-colors">
+                        <i data-lucide="dumbbell" class="text-gold-400 group-hover:text-white transition-colors w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-dark-900">Gimnasio</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-gold-400 transition-colors">
+                        <i data-lucide="trees" class="text-gold-400 group-hover:text-white transition-colors w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-dark-900">Áreas Verdes</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-gold-400 transition-colors">
+                        <i data-lucide="martini" class="text-gold-400 group-hover:text-white transition-colors w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-dark-900">Bar & Social</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-gold-400 transition-colors">
+                        <i data-lucide="shield-check" class="text-gold-400 group-hover:text-white transition-colors w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-dark-900">Seguridad 24/7</span>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 group-hover:bg-gold-400 transition-colors">
+                        <i data-lucide="sofa" class="text-gold-400 group-hover:text-white transition-colors w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-dark-900">Lobby</span>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-4 h-auto md:h-[600px]">
+                <div class="md:col-span-2 md:row-span-2 overflow-hidden rounded-lg relative group">
+                    <img src="https://i.postimg.cc/yYY3LW9T/100.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Amenity 1">
+                </div>
+                <div class="overflow-hidden rounded-lg relative group">
+                    <img src="https://i.postimg.cc/CLLncdDr/2255.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Amenity 2">
+                </div>
+                <div class="overflow-hidden rounded-lg relative group">
+                    <img src="https://i.postimg.cc/tCCnB7PM/555.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Amenity 3">
+                </div>
+                <div class="overflow-hidden rounded-lg relative group">
+                    <img src="https://i.postimg.cc/rFFRfzW4/88.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Amenity 4">
+                </div>
+                <div class="overflow-hidden rounded-lg relative group">
+                    <img src="https://i.postimg.cc/yYY3LW9h/99.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Amenity 5">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="nosotros" class="py-20 bg-dark-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-serif text-4xl font-bold mb-6">¿Por qué elegir Inversiones Fígaro?</h2>
+                <p class="text-gray-400 text-lg">Más de dos décadas de experiencia nos respaldan como líderes en el mercado inmobiliario de Santo Domingo Este.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="bg-white/5 p-8 rounded-lg border border-white/10 text-center hover:bg-white/10 transition-colors">
+                    <i data-lucide="award" class="w-12 h-12 text-gold-400 mx-auto mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Calidad Garantizada</h3>
+                    <p class="text-gray-400">Construimos con los más altos estándares y materiales de primera calidad.</p>
+                </div>
+                <div class="bg-white/5 p-8 rounded-lg border border-white/10 text-center hover:bg-white/10 transition-colors">
+                    <i data-lucide="history" class="w-12 h-12 text-gold-400 mx-auto mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">24 Años de Experiencia</h3>
+                    <p class="text-gray-400">Una trayectoria sólida que asegura tu inversión y tu patrimonio.</p>
+                </div>
+                <div class="bg-white/5 p-8 rounded-lg border border-white/10 text-center hover:bg-white/10 transition-colors">
+                    <i data-lucide="users" class="w-12 h-12 text-gold-400 mx-auto mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Trato Personalizado</h3>
+                    <p class="text-gray-400">Te acompañamos en cada paso del proceso de compra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- Contact Info -->
+                <div class="lg:w-1/2">
+                    <span class="text-gold-400 font-bold tracking-widest uppercase text-sm">Hablemos</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark-900 mb-6 mt-2">Contáctanos</h2>
+                    <p class="text-gray-600 mb-10 text-lg">
+                        Tu nuevo hogar te espera. Completa el formulario y uno de nuestros asesores se pondrá en contacto contigo inmediatamente vía WhatsApp.
+                    </p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-gold-400/10 p-4 rounded-lg">
+                                <i data-lucide="phone" class="text-gold-400 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-dark-900">Teléfono / WhatsApp</h4>
+                                <a href="tel:8296509546" class="text-gray-600 hover:text-gold-400 transition-colors">829-650-9546</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-gold-400/10 p-4 rounded-lg">
+                                <i data-lucide="map-pin" class="text-gold-400 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-dark-900">Ubicación</h4>
+                                <p class="text-gray-600">Santo Domingo Este, República Dominicana</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-gold-400/10 p-4 rounded-lg">
+                                <i data-lucide="facebook" class="text-gold-400 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-dark-900">Facebook</h4>
+                                <a href="https://web.facebook.com/P%2525C3%2525A1gina-Inversiones-Figaro-101268987946016" target="_blank" class="text-gray-600 hover:text-gold-400 transition-colors">
+                                    Visita nuestra página oficial
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:w-1/2">
+                    <form id="contactForm" class="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-100">
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-dark-900 mb-2">Nombre Completo</label>
+                            <input type="text" id="name" required class="w-full bg-white border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:border-gold-400 transition-colors" placeholder="Tu nombre">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-dark-900 mb-2">Teléfono</label>
+                            <input type="tel" id="phone" required class="w-full bg-white border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:border-gold-400 transition-colors" placeholder="829-000-0000">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-dark-900 mb-2">Mensaje</label>
+                            <textarea id="message" rows="4" required class="w-full bg-white border border-gray-300 rounded-lg py-3 px-4 focus:outline-none focus:border-gold-400 transition-colors" placeholder="Estoy interesado en..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold-400 text-white font-bold py-4 rounded-lg hover:bg-gold-500 transition-all shadow-lg hover:shadow-gold-400/30 flex items-center justify-center gap-2">
+                            Enviar Mensaje <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <img src="https://i.postimg.cc/RVvzcBc8/logo.jpg" alt="Logo Footer" class="h-10 w-auto bg-white p-1 rounded-sm mix-blend-multiply">
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-500 text-sm">&copy; 2024 Inversiones Fígaro. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/18296509546" target="_blank" class="whatsapp-float bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#128C7E] transition-colors flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-circle"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Header Scroll Effect
+        const header = document.getElementById('main-header');
+        const brandName = document.getElementById('brand-name');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-white', 'shadow-md');
+                header.classList.remove('py-4');
+                header.classList.add('py-2');
+                brandName.classList.remove('text-white');
+                brandName.classList.add('text-dark-900');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-dark-900');
+                });
+                mobileBtn.classList.remove('text-white');
+                mobileBtn.classList.add('text-dark-900');
+            } else {
+                header.classList.remove('bg-white', 'shadow-md');
+                header.classList.remove('py-2');
+                header.classList.add('py-4');
+                brandName.classList.add('text-white');
+                brandName.classList.remove('text-dark-900');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-dark-900');
+                });
+                mobileBtn.classList.add('text-white');
+                mobileBtn.classList.remove('text-dark-900');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            // If header is transparent, make it white when menu opens
+            if (window.scrollY <= 50) {
+                header.classList.toggle('bg-white');
+                brandName.classList.toggle('text-dark-900');
+                mobileBtn.classList.toggle('text-dark-900');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Form Submission to WhatsApp
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            const text = `Hola Inversiones Fígaro, mi nombre es ${name}. Teléfono: ${phone}. ${message}`;
+            const url = `https://wa.me/18296509546?text=${encodeURIComponent(text)}`;
+            
+            window.open(url, '_blank');
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
